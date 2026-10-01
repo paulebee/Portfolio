@@ -12,9 +12,11 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
     let footer = document.querySelector('footer');
 
-    let positions = ["P1", "P2", "P3", "P4", "P5","P6","P7","P8"];
+    let order = [...Array(projectsDiv.length)].map((_, i) => i + 1); //rempli avec le nombre de projets, ex: [1, 2, 3, 4, 5]
 
-    let order= [1,2,3,4,5,6,7,8];
+    const VISIBLE_COUNT = 5;   // nombre de projets visibles simultanément
+    const FIRST_POSITION = 1;  // position au premier plan
+
 
     //Ajoute les addEventListener sur les croix pour fermer les projets et sur les flèches pour revenir en haut de la page
     projectsDiv.forEach((projectDiv) => {
@@ -41,32 +43,45 @@ document.addEventListener('DOMContentLoaded', (event) => {
         });
     });
 
+    function rotateOrder(order) {
+        const newOrder = [...order];
+        const last = newOrder.pop();
+        newOrder.unshift(last);
+        return newOrder;
+    }
+
+    function slideTo(projectDiv, targetClass) {
+        const content = projectDiv.querySelector('.projectFace'); 
+        content.classList.remove('slide', 'slideMini');
+        content.classList.add(targetClass);
+    }
+
     function changePositions(){
-        let lastElement = order.pop();
-        order.unshift(lastElement);
+        order = rotateOrder(order);
 
         projectsDiv.forEach((projectDiv, index) => {
-            if (positions.some(className => projectDiv.classList.contains(className))) {
-                projectDiv.classList.remove(...positions);
-                projectDiv.classList.add("P" + (order[index])); 
-                if(order[index] > 5){
-                    projectDiv.querySelector('div:nth-child(2)').classList.remove('slideMini');
-                    projectDiv.querySelector('div:nth-child(2)').classList.add('slide');
-                    projectDiv.classList.add('moveOut');
-                    setTimeout(() => {
-                        projectDiv.querySelector('.details').classList.add('d-none');
-                    }, 1000);
-                }
-                if(order[index] == 5){
-                    projectDiv.classList.remove('moveOut');
-                    projectDiv.querySelector('.nextProject').classList.add('hidden');
-                    projectDiv.querySelector('div:nth-child(2)').classList.remove('slideMini');
-                    projectDiv.querySelector('div:nth-child(2)').classList.add('slide');
-                    projectDiv.querySelector('button').classList.remove('d-none');
-                }
-                if(order[index] == 1){
-                    projectDiv.querySelector('.nextProject').classList.remove('hidden');
-                }
+            const position = order[index];
+            projectDiv.style.setProperty('--position', position);
+
+            if (position > VISIBLE_COUNT) { 
+                slideTo(projectDiv, 'slide');
+                projectDiv.classList.add('moveOut');
+                projectDiv.addEventListener('transitionend', () => {
+                    projectDiv.querySelector('.details').classList.add('d-none');
+                }, { once: true });
+                return;
+            }
+
+            if (position === VISIBLE_COUNT) {
+                projectDiv.classList.remove('moveOut');
+                projectDiv.querySelector('.nextProject').classList.add('hidden');
+                slideTo(projectDiv, 'slide');
+                projectDiv.querySelector('button').classList.remove('d-none');
+                return;
+            }
+
+            if (position === 1) {
+                projectDiv.querySelector('.nextProject').classList.remove('hidden');
             }
         });
     }
@@ -77,7 +92,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
             if (entry.isIntersecting){ 
                 project1.classList.remove('P1first');
                 projectsDiv.forEach((projectDiv, index) => {
-                    projectDiv.classList.add(positions[index]);
+                    projectDiv.style.setProperty('--position', order[index]);
                 });
                 observer.unobserve(entry.target);
             } 

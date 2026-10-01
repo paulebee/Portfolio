@@ -121,40 +121,6 @@ html, body {
   transition: height 1s;
 }
 
-.bg-stereo {
-  background-image: url(../images/stereo1.png);
-}
-
-.bg-mono {
-  background-image: url(../images/monoP1.png);
-}
-
-.bg-ile {
-  background-image: url(../images/ile1.png);
-}
-
-.bg-QN {
-  background-image: url(../images/urban1.png);
-  background-position: top;
-}
-
-.bg-toubo {
-  background-image: url(../images/toubo2.png);
-  background-position: top;
-}
-
-.bg-flyers {
-  background-image: url(../images/flyer1.jpg);
-}
-
-.bg-harmonize {
-  background-image: url(../images/harmonizeBG.png);
-}
-
-.bg-eneville {
-  background-image: url(../images/eneville3.png);
-}
-
 .slide h2, .slideMini h2 {
   text-align: center;
   margin: 20px 0px 10px 0px;
@@ -197,43 +163,17 @@ html, body {
 }
 
 .projectImg {
+  --position: 1;
   margin-inline: auto; 
   left: 0;
   right: 0; 
-  width: 90%;
   height: 35em;
   position: absolute;
   transition: margin-top 2s ease-in-out, height 2s ease-in-out, width 2s ease-in-out, z-index 2s ease-in-out, left 1s ease-in;
-}
 
-.P1 {
-  margin-top: 8em;    
-  z-index: 50;
-  width: 90%; 
-}
-
-.P2 {
-  margin-top: 6em;    
-  z-index: 40;
-  width: 80%; 
-}
-
-.P3 { 
-  margin-top: 4em;    
-  z-index: 30;
-  width: 70%; 
-}
-
-.P4 {
-  margin-top: 2em;    
-  z-index: 20;
-  width: 60%;
-}
-
-.P5,.P6 {
-  margin-top: 0;    
-  z-index: 10;
-  width: 50%;
+  margin-top: max(0em, calc(8em - (var(--position) - 1) * 2em));
+  z-index: max(10, calc(60 - var(--position) * 10));
+  width: max(50%, calc(100% - var(--position) * 10%));
 }
 
 .P1first {
@@ -285,7 +225,7 @@ html, body {
   width: 70%;
 }
 
-#detailsMP img {
+#detailsMP img, #detailsEneville img {
   width: 40%;
 }
 
@@ -340,7 +280,7 @@ html, body {
     height: 40em;
   }
 
-  #detailsMP img {
+  #detailsMP #detailsEneville img {
     width: 95%;
   }
 
