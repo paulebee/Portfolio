@@ -20,6 +20,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/slider.css">
+    <link rel="stylesheet" href="styles/carousel.css">
 </head>
 <body>
     <header>
@@ -47,104 +48,106 @@
             </div>
         </nav>
     </header>
-    <div id="portfolioTitre">
-        <img src="./images/portfolioTitre.png" alt="Portfolio">
-        <!-- <img src="./images/sousTitre.png" id="sousTitre"> -->
-        <h3 style="color:#ffde05; text-align:center;transform:scale(1.5,1);">PAUL LEBEE <br> 2026</h3>
-    </div>
-    <div class="bandeau">
-        <div class="bandeau-contenu">
-            <img src="./images/cloudTest2.png" alt="Image déroulante">
-            <img src="./images/cloudTest2.png" alt="Image déroulante">
+    <main>
+        <div id="portfolioTitre">
+            <img src="./images/portfolioTitre.png" alt="Portfolio">
+            <!-- <img src="./images/sousTitre.png" id="sousTitre"> -->
+            <h3 style="color:#ffde05; text-align:center;transform:scale(1.5,1);">PAUL LEBEE <br> 2026</h3>
         </div>
-        <div class="bandeau-contenu">
-            <img src="./images/cloudTest2.png" alt="Image déroulante">
-            <img src="./images/cloudTest2.png" alt="Image déroulante">
-        </div>
-    </div>
-    <!-- <div style="position: relative"> -->
-        <div style="overflow: hidden;">
-            <div style="height: 80vh;"></div>
-        </div>
-        <div id="accueilBtm">
-            <div>
-                <i class="chevron"></i>
-                <p> Découvrir</p>
-                <i class="chevron"></i>
+        <div class="bandeau">
+            <div class="bandeau-contenu">
+                <img src="./images/cloudTest2.png" alt="Image déroulante">
+                <img src="./images/cloudTest2.png" alt="Image déroulante">
+            </div>
+            <div class="bandeau-contenu">
+                <img src="./images/cloudTest2.png" alt="Image déroulante">
+                <img src="./images/cloudTest2.png" alt="Image déroulante">
             </div>
         </div>
-        <div class="aPropos">
-            <div class="hidden2" style="display: flex; align-items: flex-start; align-items: center; ">
+        <!-- <div style="position: relative"> -->
+            <div style="overflow: hidden;">
+                <div style="height: 80vh;"></div>
+            </div>
+            <div id="accueilBtm">
                 <div>
-                    <h3 class="titreContour2">Qui suis-je?</h3>
-                    <p style="color:rgb(245, 245, 245);">Diplomé du Master DIMI (Design d’Interface Multimédia et Internet) à l’université Sorbonne Paris Nord, je suis à la recherche d'un premier emploi dans le domaine de l’UX/UI Design ou du développement informatique lié au multimédia. Vous trouverez sur ce portfolio certains de mes projets réalisés au cours de mes études.</p>
+                    <i class="chevron"></i>
+                    <p> Découvrir</p>
+                    <i class="chevron"></i>
                 </div>
-                <img src="images/profil.png" alt="Photo de profil" id="PhotoProfil" class="rounded">
             </div>
-        </div>
-        
-        <div style="padding-top: 3em; background-color:white" id="competences">
-            <h2 class="titreContour" style="padding-bottom: 0.5em;">mes compétences</h2>
-            <table id="tableComp">
-                <tr>
-                    <td><img src="/images/UxDesign.png"></td>
-                    <td>
-                        <h3>UX Design</h3>
-                        <ul>
-                            <li>Conception de wireframes et prototypes responsive avec <b>Figma</b> et <b>Adobe XD</b></li>
-                            <li>Maîtrise de méthodes UX de <b>recherche utilisateur</b></li>
-                            <li>Mise en place <b>d'interviews</b>, de <b>tests utilisateurs</b></li>
-                            <li>Création de <b>personas</b></li>
-                            <li>Réaction web et <b>SEO</b></li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr>
-                    <td><img src="/images/DevWeb.png"></td>
-                    <td>
-                        <h3>Développement web</h3>
-                        <ul>
-                            <li>Développement web front avec <b>JavaScript</b> et <b>TypeScript</b>, utilisation de la bibliothèque <b>React</b> et <b>Next.js</b> </li>
-                            <li>Intégration de sites web avec des <b>CMS</b> (WordPress et Wix).</li>
-                            <li>Développement web back <b>PHP</b> en utilisant <b>Symfony</b>. Création et intégration de services web et d’API en utilisant l’architecture REST.</li>
-                            <li>Conteneurisation d’applications web avec <b>Docker</b></li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr>
-                    <td><img src="/images/DispoInter.png"></td>
-                    <td>
-                        <h3>Dispositifs interactifs</h3>
-                        <ul>
-                            <li>Développement de logiciel et traitement de fichiers MIDI avec <b>Max/MSP</b></li>
-                            <li>Développement d’expérience en réalité virtuelle avec <b>Unity</b></li>
-                            <li>Création de scènes 3D avec la bibliothèque JavaScript <b>Three.js</b></li>
-                            <li>Utilisation de l’API Google de détection de mouvements <b>MediaPipe</b></li>
-                        </ul>
-                    </td>
-                </tr>
-                
-                <tr>
-                    <td><img src="/images/CreatArt.png"></td>
-                    <td>
-                        <h3>Création artistique</h3>
-                        <ul>
-                            <li>Création d’affiches, de flyers et de logo avec <b>Illustrator</b> et <b>Photoshop</b></li>
-                            <li>Conception de charte graphique avec déclinaisons en utilisant <b>Illustrator</b></li>
-                            <li>Dessin, création de personnages sur <b>Illustrator</b>, <b>Krita</b> et papier</li>
-                            <li>Composition musicale et mixage audio avec <b>FL Studio</b></li>
-                            <li>Montage vidéo avec <b>Premiere Pro</b></li>
-                            <li>Animation et motion design avec <b>After Effect</b></li>
-                        </ul>
-                    </td>
-                </tr>
-            </table>
-        </div>
-        <div id="projets">
-        <h2 id="projetsTitre" class="mx-auto my-3 titreContour">mes projets</h2>
-            <div id="liste-projets"></div>
-        </div>
-    <!-- </div> -->
+            <div class="aPropos">
+                <div class="hidden2" style="display: flex; align-items: flex-start; align-items: center; ">
+                    <div>
+                        <h3 class="titreContour2">Qui suis-je?</h3>
+                        <p style="color:rgb(245, 245, 245);">Diplomé du Master DIMI (Design d’Interface Multimédia et Internet) à l’université Sorbonne Paris Nord, je suis à la recherche d'un premier emploi dans le domaine de l’UX/UI Design ou du développement informatique lié au multimédia. Vous trouverez sur ce portfolio certains de mes projets réalisés au cours de mes études.</p>
+                    </div>
+                    <img src="images/profil.png" alt="Photo de profil" id="PhotoProfil" class="rounded">
+                </div>
+            </div>
+            
+            <div style="padding-top: 3em; background-color:white" id="competences">
+                <h2 class="titreContour" style="padding-bottom: 0.5em;">mes compétences</h2>
+                <table id="tableComp">
+                    <tr>
+                        <td><img src="/images/UxDesign.png"></td>
+                        <td>
+                            <h3>UX Design</h3>
+                            <ul>
+                                <li>Conception de wireframes et prototypes responsive avec <b>Figma</b> et <b>Adobe XD</b></li>
+                                <li>Maîtrise de méthodes UX de <b>recherche utilisateur</b></li>
+                                <li>Mise en place <b>d'interviews</b>, de <b>tests utilisateurs</b></li>
+                                <li>Création de <b>personas</b></li>
+                                <li>Réaction web et <b>SEO</b></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img src="/images/DevWeb.png"></td>
+                        <td>
+                            <h3>Développement web</h3>
+                            <ul>
+                                <li>Développement web front avec <b>JavaScript</b> et <b>TypeScript</b>, utilisation de la bibliothèque <b>React</b> et <b>Next.js</b> </li>
+                                <li>Intégration de sites web avec des <b>CMS</b> (WordPress et Wix).</li>
+                                <li>Développement web back <b>PHP</b> en utilisant <b>Symfony</b>. Création et intégration de services web et d’API en utilisant l’architecture REST.</li>
+                                <li>Conteneurisation d’applications web avec <b>Docker</b></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><img src="/images/DispoInter.png"></td>
+                        <td>
+                            <h3>Dispositifs interactifs</h3>
+                            <ul>
+                                <li>Développement de logiciel et traitement de fichiers MIDI avec <b>Max/MSP</b></li>
+                                <li>Développement d’expérience en réalité virtuelle avec <b>Unity</b></li>
+                                <li>Création de scènes 3D avec la bibliothèque JavaScript <b>Three.js</b></li>
+                                <li>Utilisation de l’API Google de détection de mouvements <b>MediaPipe</b></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><img src="/images/CreatArt.png"></td>
+                        <td>
+                            <h3>Création artistique</h3>
+                            <ul>
+                                <li>Création d’affiches, de flyers et de logo avec <b>Illustrator</b> et <b>Photoshop</b></li>
+                                <li>Conception de charte graphique avec déclinaisons en utilisant <b>Illustrator</b></li>
+                                <li>Dessin, création de personnages sur <b>Illustrator</b>, <b>Krita</b> et papier</li>
+                                <li>Composition musicale et mixage audio avec <b>FL Studio</b></li>
+                                <li>Montage vidéo avec <b>Premiere Pro</b></li>
+                                <li>Animation et motion design avec <b>After Effect</b></li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div id="projets">
+            <h2 id="projetsTitre" class="mx-auto my-3 titreContour">mes projets</h2>
+                <div id="liste-projets"></div>
+            </div>
+        <!-- </div> -->
+    </main>
     <footer id="footer">
         <hr>
         <div class="text-center">
@@ -173,6 +176,7 @@
 <script src="scripts/script.js"></script>
 <script src="scripts/animationLanding.js"></script>
 <script src="scripts/projets.js"></script>
+<script src="scripts/carousel.js" async></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
 
 </html>

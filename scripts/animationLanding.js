@@ -9,11 +9,7 @@ const images = [
 let bandeau = document.querySelector('.bandeau');
 
 document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
-      console.log("Page is visible. User is likely active.", Date.now());
-
-    } else if (document.visibilityState === "hidden"){
-      console.log("Page is hidden. User is likely inactive.", Date.now());
+    if (document.visibilityState === "hidden"){
       stopGenerating();
     }
 });

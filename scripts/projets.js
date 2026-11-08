@@ -1,8 +1,143 @@
 const projets = [
     {
-        logo:'<img src="images/LogoEneville.png" alt="logo eneville" style="width: 40em; margin-bottom: 1em;">',
-        idName: "detailsEneville",
-        categorie : ["UX DESIGN"],
+    logo:'<h2>MÉMOIRE</h2>',
+        idName: "projetMemoire",
+        categorie : ["UX DESIGN", "2026"],
+        backgroundImage: 'background-image: url(../images/memoireBG.png);',
+        details: `  <h3 class="text-purple">Contexte</h3>
+                    <p>
+                        Réalisé au long de mes deux années de master <b>DIMI</b> (Design d’Interface Multimédia et Internet), ce mémoire s’intéresse à la manière dont les interfaces de logiciels de musique assistées par ordinateur (MAO) influence la musique contemporaine. 
+                    </p>
+                    <p> 
+                        Ce sujet m’est venu en raison de mon intérêt et de ma propre pratique de création musicale via ces logiciels. Les interfaces influençant en partie la manière dont les logiciels sont utilisés, je me suis ainsi questionné sur la façon dont cette influence se mettait en place dans le <b>processus créatif musical</b>.
+                    </p>
+                    <p>
+                        Ce mémoire est organisé en cinq grandes parties. J’analyse dans un premier temps les <b>interfaces</b> de plusieurs logiciels de MAO, avant de m’intéresser aux notions de <b>créativité</b> et de processus créatif. J’étudie ensuite la manière dont ces logiciels transforment le rapport aux différents <b>éléments musicaux</b>, ainsi que les phénomènes de <b>standardisation</b> qu’ils peuvent engendrer et les limites induites par leurs interfaces. Enfin, je m’intéresse aux nouvelles manières de concevoir et d’organiser les interfaces dédiées aux logiciels de création musicale.
+                    </p>
+                    <button class="button" style="margin-inline: 50px;" onclick="window.open('../documents/Memoire_M2_DIMI_PaulLebee.pdf', '_blank')">
+                        Lire le mémoire
+                    </button>
+                        `, 
+    },
+      {
+    logo:'<div style="display: flex;justify-content: center; gap: 50px; padding-inline:20px"><div style="display:flex; align-items: center;"><h2  id="104title">MON <span style="color: #F04E23;">GUIDE</span><image id="GUIDE104img" src="images/directions_walk.svg"></h2></div><img src="images/logo104.png" id="logo104" alt="logo 104 paris" style="display: block; width: 200px; height: auto; max-width: 100%; object-fit: contain; flex-shrink: 0; margin: 0;"></div>',
+        idName: "projet104",
+        categorie : ["UX DESIGN", "2026"],
+        backgroundImage: 'background-image: url(../images/104bg.jpg); background-position: top; filter: brightness(1.2);',
+        overlayClass: 'background-color: rgba(0, 0, 0, 10%);',
+        details: `  
+                    <h3 class="text-purple">Contexte</h3>
+                    <p>
+                        Ce projet fut le projet majeur de ma seconde année de master DIMI. Réalisé par groupe de cinq, chaque groupe était lié à différentes parties prenantes et devait répondre à un besoin de design. 
+Notre groupe à du répondre à une demande commune de deux partie prenantes : le <b>foyer Michel Cahen</b>, un foyer pour adultes en situation de handicap mental et/ou psychiques et le <b>Centquatre-Paris</b>, un espace culturel parisien.  
+                    </p>
+                    <p> 
+                        La demande pour ce projet était de créer une solution permettant aux résidents du foyer de découvrir le Centquatre et faciliter leurs visites sur place. Le foyer Michel Cahen souhaitait valoriser les activités culturelles auprès des résidents, tandis que le Centquatre cherchait à améliorer l’accessibilité aux publics en situation de handicap mental et/ou psychiques.
+                    </p>
+                    <!-- Conteneur principal pour le carrousel -->
+                    <div class="container">
+                        <!-- Élément carrousel -->
+                        <div class="carousel">
+                            <!-- Conteneur interne pour les diapositives -->
+                            <div class="carousel-inner">
+                                <div class="slideCarousel">
+                                    <figure class="figure item text-center">
+                                        <img src="images/104_accueil.png" alt="page d'accueil de l'application">
+                                        <figcaption class="figure-caption">Page d'accueil de l'application</figcaption>
+                                    </figure>
+                                </div>
+                                <div class="slideCarousel">
+                                    <figure class="figure item text-center">
+                                        <img src="images/104_toutes_activites.png" alt="page d'activites de l'application">
+                                        <figcaption class="figure-caption">Page d'activités</figcaption>
+                                    </figure>
+                                </div>
+                                <div class="slideCarousel">
+                                    <figure class="figure item text-center">
+                                        <img src="images/104_activite.png" alt="page des activités de l'application">
+                                        <figcaption class="figure-caption">Détail d'une activité</figcaption>
+                                    </figure>
+                                </div>
+                                <div class="slideCarousel">
+                                    <figure class="figure item text-center">
+                                        <img src="images/104_plan.png" alt="plan présent surl'application">
+                                        <figcaption class="figure-caption">Plan FALC</figcaption>
+                                    </figure>
+                                </div>
+                                <div class="slideCarousel">
+                                    <figure class="figure item text-center">
+                                        <img src="images/104_guidage.png" alt="page de guidage de l'application">
+                                        <figcaption class="figure-caption">Page de guidage de l'application</figcaption>
+                                    </figure>
+                                </div>
+                                <div class="slideCarousel">
+                                    <figure class="figure item text-center">
+                                        <img src="images/104_questionnaire.png" alt="page de questionnairede l'application">
+                                        <figcaption class="figure-caption">Page de partage de ressenti</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <!-- Conteneur pour les boutons de navigation -->
+                            <div class="carousel-controls">
+                                <!-- Bouton pour passer à la diapositive précédente -->
+                                <button id="prev"><img src="images/chevron_left.svg" alt="Précédent" style="--w-desktop: 30px; --w-mobile: 40px;"></button>
+                                <!-- Bouton pour passer à la diapositive suivante -->
+                                <button id="next"><img src="images/chevron_right.svg" alt="Suivant" style="--w-desktop: 30px; --w-mobile: 40px;"></button>
+                            </div>
+                            <!-- Conteneur pour les points de navigation -->
+                            <div class="carousel-dots"></div>
+                        </div>
+                    </div>
+                    <h3 class="text-purple">Entretiens, collecte d’informations</h3>
+                    <p>
+                        Pour ce projet la première étape fut de comprendre notre public cible ainsi que les enjeux du projet. 
+Pour mieux cerner ses besoins, ses attentes et ses problématiques, notre groupe a organisé une première visite au sein du foyer.
+Lors de cette visite l’équipe du foyer nous a permis de rencontrer les résidents et d’avoir des temps d’échange avec eux. Nous avons pu leur expliquer le projet et recueillir de premières attentes via la mise en place d’un <b>focus group</b>. 
+L’équipe nous a également fourni un document de projet d’établissement comportant de nombreuses données sur l’organisation du foyer et le profil de résidents. 
+                    </p>
+                     <p>
+                        En plus de ce temps au foyer nous avons également organisé une visite au 104. Un responsable nous a fait découvrir le lieu à travers une visite personnalisée, en compagnie de plusieurs résidents du foyer. Cette visite fut l’occasion pour notre groupe de mener une <b>observation in-situ</b>, d’observer notre public cible dans le lieu, voir leurs réactions, leurs difficultés, recueillir leurs remarques. Cette étape nous a permis de déceler des points d’améliorations, notamment sur les repères visuels au sein du 104 et sur l’aspect bruyant et agité du lieu. 
+                    </p>
+                     <p>
+                       À partir des informations recueillies, nous avons élaboré plusieurs <b>personas</b> représentant différents profils de résidents. Nous avons ensuite réalisé une carte d’empathie et une cartographie du parcours utilisateur afin d’identifier leurs envies, leurs difficultés et leur expérience lors d’une visite dans un lieu culturel comme le Centquatre. 
+                    </p>
+                     <p>
+                    L’ensemble de ces étapes nous a permis de mieux cerner les besoins de notre public cible et de formuler la problématique à laquelle notre solution devait répondre :
+                    </p>
+                       <p>
+                    <b>Comment pourrions-nous créer une solution inclusive, rassurante et non infantilisante qui présente le 104, lieu de vie socio-culturel, plus accessible et attrayant favorisant la compréhension du lieu et l’autonomie des personnes en situation de handicap psychique ou mental ?</b>
+                    </p>
+                    <figure class="figure text-center">
+                        <img src="images/104_terrain.png" class="figure-img img-fluid rounded" alt="Etude de terrain" style="--w-desktop: 600px; --w-mobile: 100%;">
+                        <figcaption class="figure-caption mx-auto">Éléments de recherche secondaires sur le 104</figcaption>
+                    </figure>
+    <h3 class="text-purple">Design, recherche de solution</h3>
+                     <p>
+ L’étape suivant de ce projet a été consacrée à l’idéation et à la conception de l’interface.
+Nous avons organisé des séances de <b>brainstorming</b> en groupe afin de faire émerger différentes idées de solutions, en tenant compte des besoins et des fonctionnalités identifiés lors de notre phase de recherche.
+La méthode de <b>tri de carte</b> nous a notamment permis d’organiser les fonctionnalités en thématiques afin de structurer notre solution et d’éliminer les solutions similaires. 
+                    </p>
+                     <p>
+Nous avons ainsi choisi de concevoir une application permettant aux résidents de mieux comprendre le fonctionnement du Centquatre et de s’y repérer facilement.
+
+La phase d’idéation nous a ensuite permis de définir un parcours utilisateur adapté à leurs besoins :
+                    </p>
+                     <p>
+Pour le design de l’application nous nous sommes appuyés sur la charte graphique du 104. A partir de cette charte nous avons designé sur Figma les éléments d’interfaces en suivant la méthode <b>d’atomic design</b>, commençant par les plus petits éléments pour ensuite construire au fur et à mesure l’interface.  Pour que les éléments d’interfaces soient adaptés à notre public nous avons suivi la méthode FALC (Facile A Lire et à Comprendre) qui spécifie comment écrire et organiser les informations pour qu’elles soient simples pour un public en situation de handicap mental. 
+                    </p>
+                    <p>
+Une fois une première version de la maquette réalisée il était important de rencontrer à nouveau les résidents du foyer afin de réaliser des <b>tests utilisateurs</b>. 
+Nous avons mené des tests utilisateurs modérés, en accompagnant les résidents dans la prise en main de l’application. Chaque participant était invité à réaliser plusieurs tâches simples tout en décrivant ce qu’il comprenait de l’interface et des fonctionnalités proposées.
+Ces tests nous ont permis de déceler plusieurs points d’amélioration, notamment au niveau de la taille trop petite de certains éléments d’interfaces ou du trop grand nombre d’informations sur certaines pages. 
+Ces retours nous ont permis de mettre en place une deuxième version de la maquette que nous avons pu présenter aux parties prenantes lors d’une soutenance de fin de projet. 
+                    </p>
+                    
+                        `, 
+    },
+    {
+        logo:'<img src="images/LogoEneville.png" alt="logo eneville" style="width: 40em;">',
+        idName: "projetEneville",
+        categorie : ["UX DESIGN","2025"],
         backgroundImage: 'background-image: url(../images/eneville3.png);',
         details: `  <h3 class="text-purple">Contexte</h3>
                     <p>
@@ -23,7 +158,7 @@ const projets = [
                         Nous nous sommes ensuite réunis pour réfléchir à l'userflow du site web et à l’intégration du nouvel outil de carte interactive dans celui-ci. À l’aide de post-it, nous avons réfléchi sur l’agencement des pages et des actions de l’utilisateur. Nous avons également réfléchi à la disposition de l’interface de la carte interactive en nous basant sur les données fournies par l’entreprise.
                         <br><br></p>
                         <figure class="figure item text-center">
-                            <img src="images/eneville4.png" class="figure-img img-fluid rounded mx-auto" alt="Page d'accueil du prototype du site">
+                            <img src="images/eneville4.png" class="figure-img img-fluid rounded mx-auto" alt="Page d'accueil du prototype du site" style="--w-desktop: 800px;">
                             <figcaption class="figure-caption">Maquette de l'interface de la carte interactive</figcaption>
                         </figure>
                         <p>
@@ -42,8 +177,8 @@ const projets = [
     },
     {
         logo:'<h2>MONO-PIANO</h2>',
-        idName: "detailsMP",
-        categorie : ["DISPOSITIF INTERACTIF"],
+        idName: "projetMP",
+        categorie : ["DISPOSITIF INTERACTIF","2023"],
         backgroundImage: 'background-image: url(../images/monoP1.png);',
         details: `  <h3 class="text-red">Contexte</h3>
                     <p>
@@ -103,8 +238,8 @@ const projets = [
     },
     {
         logo:'<div style="display: flex;justify-content: center;"><h2>HARMONIZE</h2><img src="images/LogoHarmonize.png" id="logoHarmonize" alt="logo harmonize"></div>',
-        idName: "detailsHarmonize",
-        categorie : ["DÉVELOPPEMENT WEB", "UX DESIGN"],
+        idName: "projetHarmonize",
+        categorie : ["DÉVELOPPEMENT WEB", "UX DESIGN","2024"],
         backgroundImage: 'background-image: url(../images/harmonizeBG.png);',
         details: `  <h3 class="text-blue">Contexte</h3>
                     <p class="mx-auto">
@@ -145,9 +280,9 @@ const projets = [
                     </figure>                  `
     },
     {
-        logo:'<img src="images/LogoStereo.png" alt="logo stereo" style="width: 20em; margin-bottom: 1em;">',
-        idName: "detailsStereo",
-        categorie : ["DÉVELOPPEMENT WEB", "UX DESIGN"],
+        logo:'<img src="images/LogoStereo.png" alt="logo stereo" style="width: 20em;">',
+        idName: "projetStereo",
+        categorie : ["DÉVELOPPEMENT WEB", "UX DESIGN","2023"],
         backgroundImage: 'background-image: url(../images/stereo1.png);',
         details: `  <h3 class="text-blue">Contexte</h3>
                     <p class="mx-auto">Au cours de notre formation nous sommes amenés à mettre en pratique nos connaissances dans des <strong>projets 
@@ -175,8 +310,8 @@ const projets = [
     },
     {
         logo:'<h2>PROJET UNITY</h2>',
-        idName: "detailsPU",
-        categorie : ["DISPOSITIF INTERACTIF", "GRAPHISME"],
+        idName: "projetPU",
+        categorie : ["DISPOSITIF INTERACTIF", "GRAPHISME","2023"],
         backgroundImage: 'background-image: url(../images/ile1.png);',
         details: `  <h3 class="text-red">Contexte</h3>
                         <p class="mx-auto">Réalisé lors de ma deuxième année de BUT MMI, le but de ce projet était de 
@@ -230,9 +365,9 @@ const projets = [
                         </div>                 `
     },
     {
-        logo:'<h2>QUOTIDIEN <br> NUMÉRIQUE</h2>',
-        idName: "detailsQN",
-    categorie : ["DÉVELOPPEMENT WEB", "CRÉATION GRAPHIQUE"],
+        logo:'<h2>QUOTIDIEN  NUMÉRIQUE</h2>',
+        idName: "projetQN",
+    categorie : ["DÉVELOPPEMENT WEB", "CRÉATION GRAPHIQUE","2022"],
         backgroundImage: 'background-image: url(../images/urban1.png); background-position: top;',
         details: `  <p class="mx-auto">Un autre projet réalisé lors de ma première année de BUT MMI était la conception, 
                         en groupe de 4 personnes, d'un site dédié à <strong>l'innovation</strong>. Ce site devait comporter un motion design 
@@ -253,8 +388,8 @@ const projets = [
     },
     {
         logo:'<h2>FLYERS</h2>',
-        idName: "detailsFlyers",
-    categorie : ["CRÉATION GRAPHIQUE"],
+        idName: "projetFlyers",
+    categorie : ["CRÉATION GRAPHIQUE","2023"],
         backgroundImage: 'background-image: url(../images/flyer1.jpg);',
         details: ` <p class="m-3 mx-auto">Un autre projet réalisé lors de mon BUT MMI était la création de <strong>flyers</strong> de présentation de l'IUT, de la formation ainsi que de la ville de Saint-Lô. 
                         Ces flyers en anglais ayant pour but d'attirer des élèves étrangers pour un échange universitaire. 
@@ -287,22 +422,22 @@ function createProjectElement(projet, index) {
     const nextProject = index === 0 ? "" : "hidden";
 
     return `
-        <div class="projectImg ${firstClass} ${moveOut}">
+        <div id="${projet.idName}" class="projectImg ${firstClass} ${moveOut}" style="--position ${index}">
             <div class="nextProject ${nextProject}">X</div>
-            <div class="projectFace slide">
-                ${projet.logo}
+            <div class="projectFront slide">
+                <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 10px;">${projet.logo}</div>
                 <div class="categories">
-                    ${projet.categorie.map(cat => `<p class="category ${categoryClasses[cat] ?? ''}">${cat}</p>`).join('')}
+                    ${projet.categorie.map(cat => `<p class="category ${categoryClasses[cat] ?? 'text-date'}">${cat}</p>`).join('')}
                 </div>
                 <button type="button" class="btn btn-lg">
                 Détails 
                 </button>
                 <div class="background-image" style="${projet.backgroundImage}"></div>
-                <div class="overlay"></div>
+                <div class="overlay" style="${projet.overlayClass ?? ''}"></div>
             </div>
-            <div class="details d-none" id="${projet.idName}">
+            <div class="details d-none">
                 ${projet.details}
-                <div class="returnArrow">Haut de la page</div>
+                <div class="button returnArrow">Haut de la page</div>
             </div>
         </div>
     `;

@@ -4,7 +4,7 @@ html, body {
 }
 
 .slide {
-  margin-top: 10em;
+  margin-top: 20vh;
 }
 
 .slideMini {
@@ -12,13 +12,8 @@ html, body {
   transition : margin-top 1s;
 }
 
-.slide img, .slideMini img {
-  position: relative; 
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.slideMini img {
+.slideMini #logo104 {
+  width: 150px !important; 
   margin-top: 2em;
 }
 
@@ -99,6 +94,11 @@ html, body {
   padding-inline: 5px;
 }
 
+.categories .text-date {
+  background-color: rgb(246, 246, 246);
+  padding-inline: 5px;
+}
+
 
 .slide img:hover {
     opacity: 0.9;
@@ -128,10 +128,14 @@ html, body {
   font-size: 5em;
 }
 
+h2[id="104title"] {
+  font-size: 4em;
+  color: black;
+}
+
 .slide img {
-    width: 25em;
-    margin-bottom: 2em;
-    z-index: 1;
+  margin-bottom: 2em;
+  z-index: 1;
 }
 
 .slide-5 img{
@@ -167,7 +171,7 @@ html, body {
   margin-inline: auto; 
   left: 0;
   right: 0; 
-  height: 35em;
+  height: 70vh;
   position: absolute;
   transition: margin-top 2s ease-in-out, height 2s ease-in-out, width 2s ease-in-out, z-index 2s ease-in-out, left 1s ease-in;
 
@@ -177,7 +181,7 @@ html, body {
 }
 
 .P1first {
-  margin-top: 0;
+  z-index: 100;
 }
 
 .moveOut {
@@ -188,7 +192,9 @@ html, body {
   color: aliceblue;
   font-size: 2em;
   margin-right: 0.5em;
-  float: right;
+  position : absolute;
+  right: 0;
+  cursor: pointer;
 }
 
 .details {
@@ -221,15 +227,12 @@ html, body {
   margin-bottom: 2em;
 }
 
-#imgHarmonize img {
-  width: 70%;
+.details img {
+  /* valeurs par défaut (desktop) */
+  width: var(--w-desktop, 400px);
 }
 
-#detailsMP img, #detailsEneville img {
-  width: 40%;
-}
-
-#detailsUnity .rowflex figure:first-of-type, #detailsUnity .rowflex div:first-of-type {
+#projetUnity .details .rowflex figure:first-of-type, #projetUnity .details .rowflex div:first-of-type {
   display: flex;
   flex-direction: column;
   justify-content: center; 
@@ -237,15 +240,15 @@ html, body {
   text-align: center;
 }
 
-#detailsToubo img {
-  width: 70%;
+#projetToubo .details .details img {
+  /* width: 70%; */
   border: 1px solid rgb(187, 187, 187);
 }
 
-.returnArrow{
+.button {
   background-color: rgb(255, 255, 255);
-  padding-top: 5px;
-  padding-bottom: 5px;
+  padding-top: 7px;
+  padding-bottom: 7px;
   margin-bottom: 2em;
   margin-left: auto;
   margin-right: auto;
@@ -256,11 +259,16 @@ html, body {
   font-size: 14px;
 }
 
-.returnArrow p {
+.returnArrow{
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.button p {
   font-size: 16px;
 }
 
-.returnArrow:hover {
+.button:hover {
   background-color: rgb(0, 0, 0);
   color: rgb(255, 255, 255);
   cursor: pointer;
@@ -273,27 +281,13 @@ html, body {
   .details p {
     padding-inline: 50px;
   }
-  #detailsStereo div:first-of-type, #detailsFlyers div:first-of-type {
+  #projetStereo .details div:first-of-type, #projetFlyers .details div:first-of-type {
     flex-direction: column
-  }
-  .projectImg {
-    height: 40em;
-  }
-
-  #detailsMP #detailsEneville img {
-    width: 95%;
   }
 
 }
 
 @media screen and (max-width: 890px){
-
-  .projectImg {
-    height: 50em;
-  }
-  .slide {
-    margin-top: 18em;
-  }
 
   .slide .btn-lg {
     font-size: 2em;
@@ -333,6 +327,15 @@ html, body {
   .details p, .details h3 {
     padding-inline: 12px;
   }
+  .details img {
+    width: var(--w-mobile, 90%);
+  }
+  #logo104 {
+    width: 150px !important; 
+  }
+  .slide {
+    margin-top: 25vh;
+  }
 }
 
 @media screen and (max-width: 490px) {
@@ -345,20 +348,12 @@ html, body {
     padding-right: 0;
   }
 
-  #detailsHarmonize img {
-    width: 95%;
+  .categories {
+    flex-direction: column;
   }
 
   .slide h2, .slideMini h2 {
     margin-bottom: 0;
-  }
-
-  .projectImg {
-    height: 60em;
-  }
-
-  .slide {
-    margin-top: 22em;
   }
 
 }

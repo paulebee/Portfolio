@@ -1,22 +1,16 @@
 document.addEventListener('DOMContentLoaded', (event) => {
 
-    let nextProjectDivs = document.querySelectorAll('.nextProject');
-
     let project1 = document.querySelector('.projectImg');
 
     let projectsDiv = document.querySelectorAll('.projectImg');
 
     let buttons = document.querySelectorAll('.btn');
 
-    let returnArrows = document.querySelectorAll('.returnArrow');
-
     let footer = document.querySelector('footer');
 
     let order = [...Array(projectsDiv.length)].map((_, i) => i + 1); //rempli avec le nombre de projets, ex: [1, 2, 3, 4, 5]
 
     const VISIBLE_COUNT = 5;   // nombre de projets visibles simultanément
-    const FIRST_POSITION = 1;  // position au premier plan
-
 
     //Ajoute les addEventListener sur les croix pour fermer les projets et sur les flèches pour revenir en haut de la page
     projectsDiv.forEach((projectDiv) => {
@@ -28,7 +22,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
         let returnArrow = projectDiv.querySelector('.returnArrow');
         returnArrow.addEventListener('click', (event) => {
-            document.getElementById("projetsTitre").scrollIntoView({behavior: 'smooth'});
+            document.getElementById("liste-projets").scrollIntoView({behavior: 'smooth'});
         });
     });
  
@@ -43,21 +37,26 @@ document.addEventListener('DOMContentLoaded', (event) => {
         });
     });
 
-    function rotateOrder(order) {
+    function rotateOrder(order, direction = 1) {
         const newOrder = [...order];
-        const last = newOrder.pop();
-        newOrder.unshift(last);
+        if (direction === 1) {
+            const last = newOrder.pop();
+            newOrder.unshift(last);
+        } else {
+            const first = newOrder.shift();
+            newOrder.push(first);
+        }
         return newOrder;
     }
 
     function slideTo(projectDiv, targetClass) {
-        const content = projectDiv.querySelector('.projectFace'); 
+        const content = projectDiv.querySelector('.projectFront'); 
         content.classList.remove('slide', 'slideMini');
         content.classList.add(targetClass);
     }
 
-    function changePositions(){
-        order = rotateOrder(order);
+    function changePositions(direction = 1){
+        order = rotateOrder(order, direction);
 
         projectsDiv.forEach((projectDiv, index) => {
             const position = order[index];
@@ -77,6 +76,8 @@ document.addEventListener('DOMContentLoaded', (event) => {
                 projectDiv.querySelector('.nextProject').classList.add('hidden');
                 slideTo(projectDiv, 'slide');
                 projectDiv.querySelector('button').classList.remove('d-none');
+
+                if (direction === 1) projectDiv.querySelector('.nextProject').classList.add('hidden');
                 return;
             }
 
