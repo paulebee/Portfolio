@@ -213,7 +213,6 @@ h2[id="104title"] {
 
 .details p, .details h3 {   
   padding-inline: 50px;
-  padding-right: 10em;
 }
 
 .details p {
@@ -281,7 +280,7 @@ h2[id="104title"] {
   .details p {
     padding-inline: 50px;
   }
-  #projetStereo .details div:first-of-type, #projetFlyers .details div:first-of-type {
+  .rowflex , #projetFlyers .details div:first-of-type {
     flex-direction: column
   }
 

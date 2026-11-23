@@ -19,6 +19,54 @@ const projets = [
                     </button>
                         `, 
     },
+    {
+    logo:'<img src="images/Aponte_logo.png" alt="logo aponte" style="width: 20em;">',
+        idName: "projetAponte",
+        categorie : ["UX DESIGN", "2025"],
+        // backgroundImage: 'background: #694BAC; background: linear-gradient(180deg, rgba(105, 75, 172, 1) 0%, rgba(147, 99, 196, 1) 100%);',
+        // overlayClass: 'backdrop-filter: blur(0px); background-color: rgba(0, 0, 0, 10%);',
+        backgroundImage: 'background-image: url(../images/Aponte_services.png);',
+        details: `  <h3 class="text-purple">Contexte</h3>
+                    <p>
+                      Dans le cadre de mon master DIMI, nous avons été amenés à participer à un <b>hackathon</b> de design où plusieurs entreprises étaient conviées afin de proposer un projet ou soumettre une problématique à laquelle nous devions répondre par groupe de cinq en une semaine.
+                    </p>
+                    <h3 class="text-purple">La demande</h3>
+                    <p>L’entreprise rattachée à notre groupe était <b>A Ponte</b>, une entreprise d'aide à la collaboration multiculturelle. Elle accompagne des équipes en Europe, en Amérique latine et à distance, via des ateliers, des formations et des accompagnements sur-mesure centrés sur l’humain. Le client souhaitait refondre son site pour valoriser son approche multiculturelle, améliorer sa visibilité au niveau du SEO et placer ses services au premier plan.</p>
+                    <figure class="figure item text-center">
+                        <img src="images/Aponte_landing.png" class="figure-img img-fluid rounded mx-auto" style="--w-desktop: 800px;" alt="Landing page du prototype du site">
+                        <figcaption class="figure-caption">Landing page du prototype du nouveau site</figcaption>
+                    </figure>
+                    <h3 class="text-purple">Démarche</h3>
+                    <p>
+                       Nous avons commencé par comprendre l’entreprise grâce à la méthode des <b>5W</b>, puis mené des <b>entretiens utilisateurs</b> auprès de managers confrontés à des tensions ou à des difficultés d’intégration dans leurs équipes. Ces retours nous ont permis de construire un <b>user journey</b> qui a mis en avant la confusion, la frustration et la méfiance des visiteurs vis-à-vis du site.<br> L’audit a dégagé trois axes : clarifier la proposition de valeur, renforcer la confiance et adapter la charte graphique. <br>Nous avons formulé la problématique suivante : <b>comment aider des équipes multiculturelles à percevoir, dès les premières secondes, l’expertise et la fiabilité d’A Ponte ? </b><br>Un <b>storyboard</b> a ensuite illustré le parcours idéal, du problème d’intégration jusqu’à l’intervention de l’entreprise.
+                    </p>
+                    <figure class="figure item text-center">
+                        <img src="images/Aponte_userJourney.png" class="figure-img img-fluid rounded mx-auto" style="--w-desktop: 800px;" alt="User journey">
+                        <figcaption class="figure-caption">User journey de l'ancien site d'Aponte</figcaption>
+                    </figure>
+                    <h3 class="text-purple">Production</h3>
+                    <p>
+                      Après des <b>crazy 8</b> et des <b>wireframes</b> low fidelity pour valider l’architecture, nous avons défini la <b>direction artistique</b> : violet pour la créativité, jaune et rouge pour la diversité, formes arrondies et <b>illustrations dessinées à la main</b> pour le côté humain. Un <b>prototype Figma</b> a été conçu pour tester la compréhension de l’offre, la crédibilité et le passage à l’action, avec un <b>CTA</b> de contact toujours visible dans le header.
+                    </p>
+                    <div class="rowflex">
+                        <figure class="figure item text-center">
+                            <img src="images/Aponte_services.png" class="figure-img img-fluid rounded mx-auto" style="--w-desktop: 800px;" alt="Page de présentation des services">
+                            <figcaption class="figure-caption">Page de présentation des services</figcaption>
+                        </figure>
+                        <figure class="figure item text-center">
+                            <img src="images/Aponte_grok.png" class="figure-img img-fluid rounded  mx-auto" style="--w-desktop: 800px; border: 1px solid #ccc;" alt="Page d'achat du jeu GROK">
+                            <figcaption class="figure-caption">Page d'achat du jeu GROK</figcaption>
+                        </figure>
+                    </div>
+                     <h3 class="text-purple">Tests et résultats</h3>
+                    <p>
+                        Testé auprès de 4 participants, le prototype a donné une bonne première impression : l’identité visuelle et la dimension multiculturelle rassurent les visiteurs. Les retours nous ont suggéré d’ajouter des preuves concrètes, de mieux exploiter les illustrations avec des photos réelles et de mieux mettre en scène le jeu GROK.
+                    </p>
+                    <p>
+                      Pour la suite des travaux, nous avons proposé une <b>stratégie SEO</b> : articles structurés, pages piliers, publication régulière, maillage interne, optimisation des balises et backlinks de qualité, avec une liste de mots-clés centrés sur l’interculturel.
+                    </p>
+                        `, 
+    },
       {
     logo:'<div style="display: flex;justify-content: center; gap: 50px; padding-inline:20px"><div style="display:flex; align-items: center;"><h2  id="104title">MON <span style="color: #F04E23;">GUIDE</span><image id="GUIDE104img" src="images/directions_walk.svg"></h2></div><img src="images/logo104.png" id="logo104" alt="logo 104 paris" style="display: block; width: 200px; height: auto; max-width: 100%; object-fit: contain; flex-shrink: 0; margin: 0;"></div>',
         idName: "projet104",
@@ -141,7 +189,7 @@ Ces retours nous ont permis de mettre en place une deuxième version de la maque
         backgroundImage: 'background-image: url(../images/eneville3.png);',
         details: `  <h3 class="text-purple">Contexte</h3>
                     <p>
-                        Dans le cadre de mon <strong>master DIMI</strong>, nous avons été amenés à participer à un <strong>“hackathon”</strong> de design où plusieurs entreprises étaient conviées afin de proposer un projet ou soumettre une problématique à laquelle nous devions répondre par groupe de cinq en une semaine.
+                        Dans le cadre de mon master DIMI, nous avons été amenés à participer à un <b>hackathon</b> de design où plusieurs entreprises étaient conviées afin de proposer un projet ou soumettre une problématique à laquelle nous devions répondre par groupe de cinq en une semaine.
                     </p>
                     <h3 class="text-purple">La demande</h3>
                     <p> 
@@ -295,16 +343,16 @@ Ces retours nous ont permis de mettre en place une deuxième version de la maque
                       </p>
                     <div class="rowflex">
                         <figure class="figure item text-center">
-                            <img src="images/stereo1.png" class="figure-img img-fluid rounded mx-auto" alt="Page d'accueil du prototype du site">
+                            <img src="images/stereo1.png" class="figure-img img-fluid rounded mx-auto" alt="Page d'accueil du prototype du site" style="--w-desktop: 800px;">
                             <figcaption class="figure-caption">Page d'accueil du prototype du site</figcaption>
                         </figure>
                         <figure class="figure item text-center">
-                            <img src="images/stereo2.png" class="figure-img img-fluid rounded  mx-auto" alt="Page d'historique du site">
+                            <img src="images/stereo2.png" class="figure-img img-fluid rounded  mx-auto" alt="Page d'historique du site" style="--w-desktop: 800px;">
                             <figcaption class="figure-caption">Page d'historique du site</figcaption>
                         </figure>
                     </div>
                     <figure class="figure item text-center">
-                        <img src="images/stereo3.png" class="figure-img img-fluid rounded  mx-auto" alt="Wireframe du site">
+                        <img src="images/stereo3.png" class="figure-img img-fluid rounded  mx-auto" alt="Wireframe du site" style="--w-desktop: 800px;">
                         <figcaption class="figure-caption">Wireframe du site</figcaption>
                     </figure>                `
     },
