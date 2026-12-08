@@ -54,6 +54,9 @@ body {
 
 main {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px; 
 }
 
 header {
@@ -303,15 +306,10 @@ h2 {
     transition: opacity 1s ease-in-out;
 }
 
-#liste-projets {
-    margin-bottom: 10vh;
-}
-
 #footer{
     background-color: rgb(255, 255, 255);
     overflow: hidden;
     z-index: 6;
-    margin-top: 100vh;
 }
 
 footer hr {
@@ -428,10 +426,6 @@ footer .contactLink {
         font-size: 30px;
     }
 
-    #liste-projets {
-        height: 20vh;
-    }
-
     footer a {
         font-size: 16px;
     }
@@ -440,8 +434,8 @@ footer .contactLink {
         flex-direction: column;
     }
 
-    #footer {
-        margin-top: 80vh;
+    .rowflex {
+        flex-direction: column;
     }
 }
 

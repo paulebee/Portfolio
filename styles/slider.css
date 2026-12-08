@@ -3,6 +3,16 @@ html, body {
   
 }
 
+#projets {
+  margin-top: 2em;
+}
+
+#liste-projets {
+  margin-top: 3em;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .slide {
   margin-top: 20vh;
 }
@@ -168,13 +178,13 @@ h2[id="104title"] {
 
 .projectImg {
   --position: 1;
-  margin-inline: auto; 
+  grid-area: 1 / 1;      /* tous empilés dans la même case */
+  align-self: start;
+  position: relative;    /* à la place de absolute, "left" marche toujours */
   left: 0;
-  right: 0; 
-  height: 70vh;
-  position: absolute;
-  transition: margin-top 2s ease-in-out, height 2s ease-in-out, width 2s ease-in-out, z-index 2s ease-in-out, left 1s ease-in;
-
+  margin-inline: auto;
+  height: clamp(300px, 70vh, 800px);
+  transition: margin-top 2s ease-in-out, width 2s ease-in-out, z-index 2s ease-in-out, left 1s ease-in;
   margin-top: max(0em, calc(8em - (var(--position) - 1) * 2em));
   z-index: max(10, calc(60 - var(--position) * 10));
   width: max(50%, calc(100% - var(--position) * 10%));
