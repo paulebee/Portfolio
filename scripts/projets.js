@@ -159,7 +159,7 @@ L’équipe nous a également fourni un document de projet d’établissement co
                     <b>Comment pourrions-nous créer une solution inclusive, rassurante et non infantilisante qui présente le 104, lieu de vie socio-culturel, plus accessible et attrayant favorisant la compréhension du lieu et l’autonomie des personnes en situation de handicap psychique ou mental ?</b>
                     </p>
                     <figure class="figure text-center">
-                        <img src="images/104_terrain.png" class="figure-img img-fluid rounded" alt="Etude de terrain" style="--w-desktop: 600px; --w-mobile: 100%;">
+                        <img src="images/104_terrain.png" class="figure-img img-fluid rounded" alt="Etude de terrain" style="--w-desktop: 900px; --w-mobile: 100%;">
                         <figcaption class="figure-caption mx-auto">Éléments de recherche secondaires sur le 104</figcaption>
                     </figure>
     <h3 class="text-purple">Design, recherche de solution</h3>
@@ -209,7 +209,7 @@ Ces retours nous ont permis de mettre en place une deuxième version de la maque
                         Nous nous sommes ensuite réunis pour réfléchir à l'userflow du site web et à l’intégration du nouvel outil de carte interactive dans celui-ci. À l’aide de post-it, nous avons réfléchi sur l’agencement des pages et des actions de l’utilisateur. Nous avons également réfléchi à la disposition de l’interface de la carte interactive en nous basant sur les données fournies par l’entreprise.
                         <br><br></p>
                         <figure class="figure item text-center">
-                            <img src="images/eneville4.png" class="figure-img img-fluid rounded mx-auto" alt="Page d'accueil du prototype du site" style="--w-desktop: 800px;">
+                            <img src="images/eneville4.png" class="figure-img img-fluid rounded mx-auto" alt="Page d'accueil du prototype du site" style="--w-desktop: 700px;">
                             <figcaption class="figure-caption">Maquette de l'interface de la carte interactive</figcaption>
                         </figure>
                         <p>
@@ -312,16 +312,16 @@ Ces retours nous ont permis de mettre en place une deuxième version de la maque
                         Tout au long de ce projet nous avons utilisé <strong>Git</strong> et <strong>GitHub</strong> pour le versionning.
                     </p>
                     <div class="rowflex" id="detailsHarmonize">
-                        <figure class="figure item text-center" >
-                            <img src="images/harmonize1.jpg"  class="figure-img img-fluid rounded mx-auto" alt="Page explorer">
-                            <figcaption class="figure-caption">Page "Explorer" contenant les cours et outils</figcaption>
+                        <figure class="figure item text-center" style="width: auto;">
+                            <img src="images/harmonize1.jpg"  class="figure-img img-fluid rounded mx-auto" style="--w-desktop: 250px;" alt="Page explorer">
+                            <figcaption class="figure-caption">Page de cours et d'outils</figcaption>
                         </figure>
-                        <figure class="figure item text-center" >
-                            <img src="images/harmonize2.jpg" class="figure-img img-fluid rounded  mx-auto" alt="Page accueil élève">
+                        <figure class="figure item text-center" style="width: auto;">
+                            <img src="images/harmonize2.jpg" class="figure-img img-fluid rounded  mx-auto" alt="Page accueil élève" style="--w-desktop: 250px;">    
                             <figcaption class="figure-caption">Page d'accueil d'un élève</figcaption>
                         </figure>
-                        <figure class="figure item text-center" >
-                            <img src="images/harmonize3.jpg" class="figure-img img-fluid rounded  mx-auto" alt="Page messagerie">
+                        <figure class="figure item text-center" style="width: auto;">
+                            <img src="images/harmonize3.jpg" class="figure-img img-fluid rounded  mx-auto" alt="Page messagerie" style="--w-desktop: 250px;">
                             <figcaption class="figure-caption">Page de messagerie</figcaption>
                         </figure>
                     </div>
