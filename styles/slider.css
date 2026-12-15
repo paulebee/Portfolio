@@ -13,15 +13,6 @@ html, body {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.slide {
-  margin-top: 20vh;
-}
-
-.slideMini {
-  margin-top: 0;
-  transition : margin-top 1s;
-}
-
 .slideMini #logo104 {
   width: 150px !important; 
   margin-top: 2em;
@@ -126,9 +117,77 @@ html, body {
   object-fit: cover;
 }
 
-.slideMini .background-image, .slideMini .overlay {
-  height: 12em;
-  transition: height 1s;
+/* état fermé : le contenu est centré dans toute la carte */
+.projectImg:not(.open) .projectFront {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* centrage vertical */
+  align-items: center;       /* centrage horizontal */
+  gap: 10px;
+}
+
+/* les enfants au-dessus de l'image, comme dans l'état ouvert */
+.projectImg:not(.open) .projectFront > *:not(.background-image):not(.overlay) {
+  position: relative;
+  z-index: 2;
+}
+
+/* le bouton rentre dans le flux au lieu d'être en absolute */
+.projectImg:not(.open) .projectFront .btn {
+  position: static;
+  margin: 1em 0 0;
+  width: 8em;
+}
+
+.projectImg.open {
+  display: flex;
+  flex-direction: column;
+  height: auto;              
+  min-height: clamp(300px, 70vh, 800px);
+}
+
+.projectImg.open .projectFront {
+  position: relative;
+  z-index: 1;              
+  flex: 0 0 auto;
+  min-height: 220px;        
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.projectImg.open .projectFront .background-image,
+.projectImg.open .projectFront .overlay {
+  position: absolute;
+  inset: 0;
+}
+.projectImg.open .projectFront .background-image { z-index: 0; }
+.projectImg.open .projectFront .overlay          { z-index: 1; }
+
+.projectImg.open .projectFront > *:not(.background-image):not(.overlay) {
+  position: relative;
+  z-index: 2;
+}
+
+.projectImg.open .projectFront .btn { display: none !important; }
+
+.projectImg.open .nextProject { z-index: 10; }
+
+.projectImg .details { display: none; }
+.projectImg.open .details {
+  display: block;
+  position: relative;         
+  inset: auto;              
+  z-index: 0;              
+  flex: 1 1 auto;
+  padding-top: 1em;
+  padding-bottom: 2em;        
+  margin-inline: 0;
+  border-top: 0;
 }
 
 .slide h2, .slideMini h2 {
@@ -178,9 +237,9 @@ h2[id="104title"] {
 
 .projectImg {
   --position: 1;
-  grid-area: 1 / 1;      /* tous empilés dans la même case */
+  grid-area: 1 / 1;      
   align-self: start;
-  position: relative;    /* à la place de absolute, "left" marche toujours */
+  position: relative;    
   left: 0;
   margin-inline: auto;
   height: clamp(300px, 70vh, 800px);
@@ -192,6 +251,10 @@ h2[id="104title"] {
 
 .P1first {
   z-index: 100;
+}
+
+.ProjectsBasePosition div {
+  margin-top: 0;
 }
 
 .moveOut {
@@ -268,17 +331,42 @@ h2[id="104title"] {
   font-size: 14px;
 }
 
-.returnArrow{
-  padding-top: 5px;
-  padding-bottom: 5px;
+.button:hover {
+  background-color: rgb(0, 0, 0);
+  color: rgb(255, 255, 255);
+  cursor: pointer;
 }
 
 .button p {
   font-size: 16px;
 }
 
-.button:hover {
-  background-color: rgb(0, 0, 0);
+.returnArrow{
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.MemoireButton {
+  background-color: #C516E9;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  margin-bottom: 2em;
+  margin-left: auto;
+  margin-right: auto;
+  border: none;
+  border-radius: 20px;
+  text-align: center;
+  width: 250px;
+  font-size: 14px;
+  color: rgb(255, 255, 255);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.MemoireButton:hover {
+  background-color:#a213be;
   color: rgb(255, 255, 255);
   cursor: pointer;
 }
@@ -342,9 +430,9 @@ h2[id="104title"] {
   #logo104 {
     width: 150px !important; 
   }
-  .slide {
+  /* .slide {
     margin-top: 25vh;
-  }
+  } */
 }
 
 @media screen and (max-width: 490px) {
@@ -355,15 +443,17 @@ h2[id="104title"] {
   .details {
     padding-left: 0;
     padding-right: 0;
-  }
-
-  .categories {
-    flex-direction: column;
+    top: 14em;
   }
 
   .slide h2, .slideMini h2 {
     margin-bottom: 0;
   }
+
+  /* .slideMini .background-image, .slideMini .overlay {
+    height: 14em;
+    transition: height 1s;
+  } */
 
 }
 

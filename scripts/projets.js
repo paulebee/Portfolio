@@ -14,9 +14,12 @@ const projets = [
                     <p>
                         Ce mémoire est organisé en cinq grandes parties. J’analyse dans un premier temps les <b>interfaces</b> de plusieurs logiciels de MAO, avant de m’intéresser aux notions de <b>créativité</b> et de processus créatif. J’étudie ensuite la manière dont ces logiciels transforment le rapport aux différents <b>éléments musicaux</b>, ainsi que les phénomènes de <b>standardisation</b> qu’ils peuvent engendrer et les limites induites par leurs interfaces. Enfin, je m’intéresse aux nouvelles manières de concevoir et d’organiser les interfaces dédiées aux logiciels de création musicale.
                     </p>
-                    <button class="button" style="margin-inline: 50px;" onclick="window.open('../documents/Memoire_M2_DIMI_PaulLebee.pdf', '_blank')">
-                        Lire le mémoire
-                    </button>
+                    <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 10px;">
+                        <button class="MemoireButton" onclick="window.open('../documents/Memoire_M2_DIMI_PaulLebee.pdf', '_blank')">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M10,14h4V12H10v2Zm0-3h8V9H10v2Zm0-3h8V6H10V8ZM8,18q-0.82,0-1.41-0.59T6,16V4Q6,3.17 6.59,2.59T8,2H20q0.83,0 1.41,0.59T22,4V16q0,0.82-0.59,1.41T20,18H8Zm0-2H20V4H8V16ZM4,22q-0.82,0-1.41-0.59T2,20V6H4V20H18v2H4ZM8,4V16V4Z"/></svg>
+                            Lire le mémoire
+                        </button>
+                    </div>
                         `, 
     },
     {
@@ -465,12 +468,12 @@ const categoryClasses = {
 };
 
 function createProjectElement(projet, index) {
-    const firstClass = index === 0 ? "P1first" : "";
+    const firstClass = index === 0 ? "P1first" : "DisplayNone";
     const moveOut = index > 5 ? "moveOut" : "";
     const nextProject = index === 0 ? "" : "hidden";
 
     return `
-        <div id="${projet.idName}" class="projectImg ${firstClass} ${moveOut}" style="--position ${index}">
+        <div id="${projet.idName}" class="projectImg ${firstClass} ${moveOut}">
             <div class="nextProject ${nextProject}">X</div>
             <div class="projectFront slide">
                 <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 10px;">${projet.logo}</div>
@@ -483,7 +486,7 @@ function createProjectElement(projet, index) {
                 <div class="background-image" style="${projet.backgroundImage}"></div>
                 <div class="overlay" style="${projet.overlayClass ?? ''}"></div>
             </div>
-            <div class="details d-none">
+            <div class="details">
                 ${projet.details}
                 <div class="button returnArrow">Haut de la page</div>
             </div>

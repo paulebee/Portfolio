@@ -25,16 +25,16 @@ document.addEventListener('DOMContentLoaded', (event) => {
             document.getElementById("liste-projets").scrollIntoView({behavior: 'smooth'});
         });
     });
- 
-    buttons.forEach((button, index) => {
-        button.addEventListener('click', (event) => {
-            let projectDiv = projectsDiv[index];
-            projectDiv.querySelector('div:nth-child(2)').classList.remove('slide');
-            projectDiv.querySelector('div:nth-child(2)').classList.add('slideMini');
-            button.classList.add('d-none');
-            projectDiv.querySelector('.details').classList.remove('d-none');
-            footer.classList.add('hidden');
-        });
+
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.projectImg .btn');
+        if (btn) {
+            btn.closest('.projectImg').classList.add('open');
+            return;
+        }
+
+        const close = e.target.closest('.projectImg.open .nextProject');
+        if (close) close.closest('.projectImg').classList.remove('open');
     });
 
     function rotateOrder(order, direction = 1) {
@@ -65,9 +65,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
             if (position > VISIBLE_COUNT) { 
                 slideTo(projectDiv, 'slide');
                 projectDiv.classList.add('moveOut');
-                projectDiv.addEventListener('transitionend', () => {
-                    projectDiv.querySelector('.details').classList.add('d-none');
-                }, { once: true });
+               
                 return;
             }
 
@@ -75,7 +73,6 @@ document.addEventListener('DOMContentLoaded', (event) => {
                 projectDiv.classList.remove('moveOut');
                 projectDiv.querySelector('.nextProject').classList.add('hidden');
                 slideTo(projectDiv, 'slide');
-                projectDiv.querySelector('button').classList.remove('d-none');
 
                 if (direction === 1) projectDiv.querySelector('.nextProject').classList.add('hidden');
                 return;
@@ -92,6 +89,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
         entries.forEach(entry => {
             if (entry.isIntersecting){ 
                 project1.classList.remove('P1first');
+                document.getElementById("liste-projets").classList.remove('ProjectsBasePosition');
                 projectsDiv.forEach((projectDiv, index) => {
                     projectDiv.style.setProperty('--position', order[index]);
                 });
