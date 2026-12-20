@@ -14,11 +14,13 @@ const projets = [
                     <p>
                         Ce mémoire est organisé en cinq grandes parties. J’analyse dans un premier temps les <b>interfaces</b> de plusieurs logiciels de MAO, avant de m’intéresser aux notions de <b>créativité</b> et de processus créatif. J’étudie ensuite la manière dont ces logiciels transforment le rapport aux différents <b>éléments musicaux</b>, ainsi que les phénomènes de <b>standardisation</b> qu’ils peuvent engendrer et les limites induites par leurs interfaces. Enfin, je m’intéresse aux nouvelles manières de concevoir et d’organiser les interfaces dédiées aux logiciels de création musicale.
                     </p>
-                    <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 10px;">
+                    <div >
                         <button class="MemoireButton" onclick="window.open('../documents/Memoire_M2_DIMI_PaulLebee.pdf', '_blank')">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M10,14h4V12H10v2Zm0-3h8V9H10v2Zm0-3h8V6H10V8ZM8,18q-0.82,0-1.41-0.59T6,16V4Q6,3.17 6.59,2.59T8,2H20q0.83,0 1.41,0.59T22,4V16q0,0.82-0.59,1.41T20,18H8Zm0-2H20V4H8V16ZM4,22q-0.82,0-1.41-0.59T2,20V6H4V20H18v2H4ZM8,4V16V4Z"/></svg>
-                            Lire le mémoire
-                        </button>
+                        <span style="background-color:white; border-radius: 50%; padding: 5px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000"><path d="M10,14h4V12H10v2Zm0-3h8V9H10v2Zm0-3h8V6H10V8ZM8,18q-0.82,0-1.41-0.59T6,16V4Q6,3.17 6.59,2.59T8,2H20q0.83,0 1.41,0.59T22,4V16q0,0.82-0.59,1.41T20,18H8Zm0-2H20V4H8V16ZM4,22q-0.82,0-1.41-0.59T2,20V6H4V20H18v2H4ZM8,4V16V4Z"/></svg>  
+                        </span>
+                        Lire le mémoire
+                        </button>   
                     </div>
                         `, 
     },
