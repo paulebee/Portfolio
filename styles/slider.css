@@ -1,16 +1,27 @@
 html, body {
   margin: 0;
-  
+}
+
+html {
+  overflow-anchor: none;
 }
 
 #projets {
   margin-top: 2em;
+  overflow-x: clip;
+  position: sticky;
 }
 
 #liste-projets {
-  margin-top: 3em;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* la distance à scroller pendant que la liste reste bloquée */
+.projets-pin::after {
+  content: "";
+  display: block;
+  height: 80vh;
 }
 
 .slideMini #logo104 {
@@ -66,12 +77,14 @@ html, body {
   flex-direction: row;
   justify-content: center;
   align-items: center;
+  text-align: center;
   width: 100%;
   color: white;
   z-index: 1;
   font-size: 1.25em;
   font-weight: 2em;
   padding: 0;
+  padding-inline: 6em;
   gap: 5px;
 }
 
@@ -119,6 +132,7 @@ html, body {
 
 /* état fermé : le contenu est centré dans toute la carte */
 .projectImg:not(.open) .projectFront {
+  position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -128,7 +142,7 @@ html, body {
 }
 
 /* les enfants au-dessus de l'image, comme dans l'état ouvert */
-.projectImg:not(.open) .projectFront > *:not(.background-image):not(.overlay) {
+.projectImg:not(.open) .projectFront > *:not(.background-image):not(.overlay):not(.projectNavigation) {
   position: relative;
   z-index: 2;
 }
@@ -168,14 +182,14 @@ html, body {
 .projectImg.open .projectFront .background-image { z-index: 0; }
 .projectImg.open .projectFront .overlay          { z-index: 1; }
 
-.projectImg.open .projectFront > *:not(.background-image):not(.overlay) {
+.projectImg.open .projectFront > *:not(.background-image):not(.overlay):not(.projectNavigation) {
   position: relative;
   z-index: 2;
 }
 
 .projectImg.open .projectFront .btn { display: none !important; }
 
-.projectImg.open .nextProject { z-index: 10; }
+
 
 .projectImg .details { display: none; }
 .projectImg.open .details {
@@ -237,14 +251,18 @@ h2[id="104title"] {
 
 .projectImg {
   --position: 1;
+  --offset-top: 5em;     /* espace au-dessus de la carte de devant */
+  --gap-bottom: 12rem;    /* petite marge en bas */
+
   grid-area: 1 / 1;      
   align-self: start;
   position: relative;    
   left: 0;
   margin-inline: auto;
-  height: clamp(300px, 70vh, 800px);
+  height: calc(100vh - var(--offset-top) - var(--gap-bottom));
+  height: calc(100svh - var(--offset-top) - var(--gap-bottom));
   transition: margin-top 2s ease-in-out, width 2s ease-in-out, z-index 2s ease-in-out, left 1s ease-in;
-  margin-top: max(0em, calc(8em - (var(--position) - 1) * 2em));
+  margin-top: max(0em, calc(5em - (var(--position) - 1) * 1em));
   z-index: max(10, calc(60 - var(--position) * 10));
   width: max(50%, calc(100% - var(--position) * 10%));
 }
@@ -258,16 +276,7 @@ h2[id="104title"] {
 }
 
 .moveOut {
-  left: -300%;
-}
-
-.nextProject {
-  color: aliceblue;
-  font-size: 2em;
-  margin-right: 0.5em;
-  position : absolute;
-  right: 0;
-  cursor: pointer;
+  left: 300%;
 }
 
 .details {
@@ -371,6 +380,69 @@ h2[id="104title"] {
   cursor: pointer;
 }
 
+.projectNavigation {
+  position: absolute;
+  inset: 0;  
+  pointer-events: none;
+  height: auto;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+}
+
+.previousProject, .nextProject {
+  pointer-events: auto;  
+  cursor: pointer;
+  height: 100%;
+  height: 100%;             
+  width: 10em;              
+  display: flex;
+  align-items: center; 
+  position: relative;       /* sert de repère au ::before */
+  isolation: isolate;       /* garde le z-index: -1 à l'intérieur */
+}
+
+.previousProject {
+  justify-content: flex-start;
+}
+
+.nextProject {
+  justify-content: flex-end;
+}
+
+.previousProject::before,
+.nextProject::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;              /* derrière la flèche */
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.previousProject::before {
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 100%);
+}
+
+.nextProject::before {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 100%);
+}
+
+.previousProject:hover::before,
+.nextProject:hover::before {
+  opacity: 1;
+}
+
+.nextProject:hover svg, .previousProject:hover svg {
+  fill: rgb(255, 255, 255);
+}
+
+.previousProject svg, .nextProject svg {
+  width: 6em;
+  height: 6em;
+  transition: fill 0.3s ease-in-out;
+}
+
 @media screen and (max-width: 1060px) {
   #imgHarmonize img {
     width: 90%;
@@ -388,10 +460,6 @@ h2[id="104title"] {
 
   .slide .btn-lg {
     font-size: 2em;
-  }
-
-  .nextProject {
-    font-size: 4em;
   }
 
   #projets {

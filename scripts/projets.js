@@ -471,13 +471,20 @@ const categoryClasses = {
 
 function createProjectElement(projet, index) {
     const firstClass = index === 0 ? "P1first" : "DisplayNone";
-    const moveOut = index > 5 ? "moveOut" : "";
+    const moveOut = index >= 5 ? "moveOut" : "";
     const nextProject = index === 0 ? "" : "hidden";
 
     return `
         <div id="${projet.idName}" class="projectImg ${firstClass} ${moveOut}">
-            <div class="nextProject ${nextProject}">X</div>
             <div class="projectFront slide">
+                <div class="projectNavigation">
+                    <div class="previousProject">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="rgb(255, 255, 255, 0.6)"><path d="M14,18L8,12l6-6l1.4,1.4L10.8,12l4.6,4.6L14,18Z"/></svg>
+                    </div>
+                    <div class="nextProject">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="rgb(255, 255, 255, 0.6)"><path d="M12.6,12L8,7.4L9.4,6l6,6l-6,6L8,16.6L12.6,12Z"/></svg>
+                    </div>
+                </div>
                 <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 10px;">${projet.logo}</div>
                 <div class="categories">
                     ${projet.categorie.map(cat => `<p class="category ${categoryClasses[cat] ?? 'text-date'}">${cat}</p>`).join('')}

@@ -12,28 +12,46 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
     const VISIBLE_COUNT = 5;   // nombre de projets visibles simultanément
 
-    //Ajoute les addEventListener sur les croix pour fermer les projets et sur les flèches pour revenir en haut de la page
+    //Ajoute les addEventListener sur les flèches précédent / suivant et sur le retour en haut de la page
     projectsDiv.forEach((projectDiv) => {
         let nextProjectDiv = projectDiv.querySelector('.nextProject');
         nextProjectDiv.addEventListener('click', (event) => {
-            changePositions();
+            changePositions(1);
+            footer.classList.remove('hidden');
+        });
+
+        let previousProjectDiv = projectDiv.querySelector('.previousProject');
+        previousProjectDiv.addEventListener('click', (event) => {
+            changePositions(-1);
             footer.classList.remove('hidden');
         });
 
         let returnArrow = projectDiv.querySelector('.returnArrow');
         returnArrow.addEventListener('click', (event) => {
-            document.getElementById("liste-projets").scrollIntoView({behavior: 'smooth'});
+            document.querySelector('.projets-pin').scrollIntoView({behavior: 'smooth'});
         });
     });
 
     document.addEventListener('click', (e) => {
         const btn = e.target.closest('.projectImg .btn');
         if (btn) {
-            btn.closest('.projectImg').classList.add('open');
+            const card = btn.closest('.projectImg');
+            card.classList.add('open');
+
+            const pin = document.querySelector('.projets-pin');
+            const projets = document.getElementById('projets');
+            const headerHeight = document.querySelector('header').offsetHeight;
+
+            // position du projet dans la section, indépendamment du blocage
+            const offset = card.getBoundingClientRect().top - projets.getBoundingClientRect().top;
+            const target = window.scrollY + pin.getBoundingClientRect().top + offset - headerHeight;
+
+            window.scrollTo({ top: target, behavior: 'smooth' });
             return;
         }
 
-        const close = e.target.closest('.projectImg.open .nextProject');
+        // les deux flèches referment le projet ouvert
+        const close = e.target.closest('.projectImg.open .nextProject, .projectImg.open .previousProject');
         if (close) close.closest('.projectImg').classList.remove('open');
     });
 
@@ -55,6 +73,15 @@ document.addEventListener('DOMContentLoaded', (event) => {
         content.classList.add(targetClass);
     }
 
+    // Place le projet hors écran à gauche sans animation, puis le fait glisser jusqu'à sa place
+    function enterFromLeft(projectDiv) {
+        projectDiv.style.transition = 'none';
+        projectDiv.style.left = '-110%';
+        projectDiv.offsetWidth; // force le navigateur à appliquer cette position de départ
+        projectDiv.style.transition = '';
+        projectDiv.style.left = '';
+    }
+
     function changePositions(direction = 1){
         order = rotateOrder(order, direction);
 
@@ -73,13 +100,13 @@ document.addEventListener('DOMContentLoaded', (event) => {
                 projectDiv.classList.remove('moveOut');
                 projectDiv.querySelector('.nextProject').classList.add('hidden');
                 slideTo(projectDiv, 'slide');
-
-                if (direction === 1) projectDiv.querySelector('.nextProject').classList.add('hidden');
                 return;
             }
 
             if (position === 1) {
+                projectDiv.classList.remove('moveOut');
                 projectDiv.querySelector('.nextProject').classList.remove('hidden');
+                if (direction === -1) enterFromLeft(projectDiv);
             }
         });
     }
@@ -111,7 +138,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
         const triggerRect = triggerElement.getBoundingClientRect();
         const hideRect = elementToHide.getBoundingClientRect();
     
-        if (triggerRect.top < hideRect.top) {
+        if (triggerRect.top - 50 < hideRect.top) {
           elementToHide.classList.add('hidden2');
         } else {
           elementToHide.classList.remove('hidden2');
@@ -149,5 +176,23 @@ document.addEventListener('DOMContentLoaded', (event) => {
     });
 
     observer2.observe(aPropos);
+
+    const projets = document.getElementById('projets');
+
+    // bloque la section quand son bas atteint le bas de l'écran
+    function updateSticky() {
+        const headerHeight = document.querySelector('header').offsetHeight;
+        const isOpen = projets.querySelector('.projectImg.open');
+
+        // projet ouvert : on bloque en bas, pour pouvoir lire tous les détails
+        const top = isOpen
+            ? Math.min(headerHeight, window.innerHeight - projets.offsetHeight)
+            : headerHeight; // projet fermé : on bloque juste sous le header
+
+        projets.style.top = top + 'px';
+    }
+
+    new ResizeObserver(updateSticky).observe(projets);
+    window.addEventListener('resize', updateSticky);
 
 });
