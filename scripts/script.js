@@ -131,21 +131,24 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
     observer.observe(project1);
 
-    //Animation affichage titre
-    const elementToHide = document.getElementById('portfolioTitre');
-    const triggerElement = document.querySelector('.aPropos');
+    // Animation affichage titre
+    const titre = document.getElementById('portfolioTitre');
+    const bandeauAPropos = document.querySelector('.aPropos');
+
     function checkPosition() {
-        const triggerRect = triggerElement.getBoundingClientRect();
-        const hideRect = elementToHide.getBoundingClientRect();
-    
-        if (triggerRect.top - 50 < hideRect.top) {
-          elementToHide.classList.add('hidden2');
-        } else {
-          elementToHide.classList.remove('hidden2');
-        }
+        const bandeauTop = bandeauAPropos.getBoundingClientRect().top;
+        const titreBottom = titre.getBoundingClientRect().bottom;
+
+        // Hauteur à couper en bas du titre pour s'arrêter au bord du bandeau
+        const coupe = titreBottom - bandeauTop;
+
+        // Les valeurs négatives évitent de rogner le haut et les côtés (h3 élargi par scale)
+        titre.style.clipPath = `inset(-100vh -100vw ${coupe}px -100vw)`;
     }
 
-    window.addEventListener('scroll', checkPosition);
+    window.addEventListener('scroll', checkPosition, { passive: true });
+    window.addEventListener('resize', checkPosition);
+    window.addEventListener('load', checkPosition); // une fois les images chargées
 
     
     //Disparition du "Découvrir"
